@@ -5,13 +5,13 @@ import ROIForm from "./components/ROIForm";
 import ROIResults from "./components/ROIResults";
 import ROISummaryCards from "./components/ROISummaryCards";
 import { calculateROI, defaultROIInput } from "./utils/roiCalculations";
-import { FaBoxOpen } from "react-icons/fa";
-import { MdWaterDrop } from "react-icons/md";
+// import { FaBoxOpen } from "react-icons/fa";
+// import { MdWaterDrop } from "react-icons/md";
 import "./App.css"
 
 export default function App() {
   const [form, setForm] = useState(defaultROIInput);
-  const [calculatorType, setCalculatorType] = useState(null);
+  const [calculatorType, ] = useState(null);
 
   const results = useMemo(() => calculateROI(form), [form]);
 
@@ -27,36 +27,36 @@ export default function App() {
     window.print();
   }
 
-  if (!calculatorType) {
-    return (
-      <main className="app-shell">
-        <section className="selector-screen no-print">
-          <img src={logo} alt="GEM Drytech Systems LLP" className="brand-logo" />
+  // if (!calculatorType) {
+  //   return (
+  //     <main className="app-shell">
+  //       <section className="selector-screen no-print">
+  //         <img src={logo} alt="GEM Drytech Systems LLP" className="brand-logo" />
 
-          <p className="eyebrow">GEM Drytech ROI Calculator</p>
-          <h1>Select Calculator Type</h1>
+  //         <p className="eyebrow">GEM Drytech ROI Calculator</p>
+  //         <h1>Select Calculator Type</h1>
 
-          <div className="selector-actions">
-            <button
-              type="button"
-              onClick={() => setCalculatorType("Product")}
-            >
-              <FaBoxOpen size={42} />
-              <span>Product</span>
-            </button>
+  //         <div className="selector-actions">
+  //           <button
+  //             type="button"
+  //             onClick={() => setCalculatorType("Product")}
+  //           >
+  //             <FaBoxOpen size={42} />
+  //             <span>Product</span>
+  //           </button>
 
-            <button
-              type="button"
-              onClick={() => setCalculatorType("Sludge")}
-            >
-              <MdWaterDrop size={42} />
-              <span>Sludge</span>
-            </button>
-          </div>
-        </section>
-      </main>
-    );
-  }
+  //           <button
+  //             type="button"
+  //             onClick={() => setCalculatorType("Sludge")}
+  //           >
+  //             <MdWaterDrop size={42} />
+  //             <span>Sludge</span>
+  //           </button>
+  //         </div>
+  //       </section>
+  //     </main>
+  //   );
+  // }
 
   return (
     <main className="app-shell">
