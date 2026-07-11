@@ -40,10 +40,10 @@ export const defaultROIInput = {
   productPrice: 10,
 };
 
-function n(value) {
-  const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : 0;
-}
+// function n(value) {
+//   const parsed = Number(value);
+//   return Number.isFinite(parsed) ? parsed : 0;
+// }
 
 function safeDivide(numerator, denominator) {
   return denominator !== 0 ? numerator / denominator : 0;
