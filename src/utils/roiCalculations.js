@@ -31,7 +31,7 @@ export const defaultROIInput = {
   electricConsumption: 53,
   electricCost: 7.2,
 
-  hasDisposalCost: "Yes",
+  hasDisposalCost: "No",
   currentDisposalCost: 3,
 
   driedSludgeUse: "Product",
@@ -54,22 +54,22 @@ export function getDefaultFuelCost(fuelType) {
 }
 
 export function calculateROI(input) {
-  const materialFeed = n(input.materialFeed);
-  const inputMoisture = n(input.inputMoisture);
-  const outputMoisture = n(input.outputMoisture);
-  const operatingHoursPerDay = n(input.operatingHoursPerDay);
-  const operatingDaysPerYear = n(input.operatingDaysPerYear);
+  const materialFeed = input.materialFeed;
+  const inputMoisture = input.inputMoisture;
+  const outputMoisture = input.outputMoisture;
+  const operatingHoursPerDay = input.operatingHoursPerDay;
+  const operatingDaysPerYear = input.operatingDaysPerYear;
 
-  const fuelConsumption = n(input.fuelConsumption);
-  const fuelCost = n(input.fuelCost);
-  const electricConsumption = n(input.electricConsumption);
-  const electricCost = n(input.electricCost);
+  const fuelConsumption = input.fuelConsumption;
+  const fuelCost = input.fuelCost;
+  const electricConsumption = input.electricConsumption;
+  const electricCost = input.electricCost;
   const hasDisposalCost = input.hasDisposalCost === "Yes";
-  const currentDisposalCost = hasDisposalCost ? n(input.currentDisposalCost) : 0;
+  const currentDisposalCost = hasDisposalCost ? input.currentDisposalCost : 0;
   const driedSludgeUse = input.driedSludgeUse || "Burn";
-  const gcvOfDriedSludge = n(input.gcvOfDriedSludge);
-  const burnRecoveryCost = n(input.burnRecoveryCost);
-  const productPrice = n(input.productPrice);
+  const gcvOfDriedSludge = input.gcvOfDriedSludge;
+  const burnRecoveryCost = input.burnRecoveryCost;
+  const productPrice = input.productPrice;
 
   const materialDischarge =
     outputMoisture < 100
@@ -189,14 +189,14 @@ export function formatINR(value) {
     style: "currency",
     currency: "INR",
     minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(n(value));
+    maximumFractionDigits: 2,
+  }).format(value);
 }
 
 export function formatNumber(value) {
   return new Intl.NumberFormat("en-IN", {
     minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
+    maximumFractionDigits: 2,
     useGrouping: true,
-  }).format(n(value));
+  }).format(value);
 }

@@ -158,7 +158,7 @@ export default function ROIForm({ form, onChange, onReset }) {
         <h3>Dried {form.materialType} Utilization</h3>
         <div className="input-grid">
           <label className="field">
-            <span>Use Dried Sludge As</span>
+            <span>Use Dried {form.materialType} As</span>
             <div className="input-with-unit">
               {form.materialType === "Sludge" ? (
                 <select name="driedSludgeUse" value={form.driedSludgeUse} onChange={handleChange}>

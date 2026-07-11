@@ -45,8 +45,8 @@ function getResultSections(form) {
   ];
 
   const recoveryRows = [
-    ["Recovery of Dried Sludge / Hour", "recoveryOfDriedSludgePerHour", "kg/hr"],
-    ["Dried Sludge Use", "driedSludgeUse", "-", "inputText"],
+    [`Dried ${form.materialType} / Hour`, "recoveryOfDriedSludgePerHour", "kg/hr"],
+    [`Dried ${form.materialType} Use`, "driedSludgeUse", "-", "inputText"],
   ];
 
   if (form.driedSludgeUse === "Burn") {
@@ -66,7 +66,6 @@ function getResultSections(form) {
   }
 
   recoveryRows.push(
-    ["Selected Burn/Product Recovery / Year", "selectedRecoveryPerYear", "₹/year", "currency"],
     ["Total Recovery / Year", "totalRecoveryPerYear", "₹/year", "currency"],
     ["Operational Cost / Year", "utilityCostPerYear", "₹/year", "currency"],
     ["Net Recovery / Day", "netRecoveryPerDay", "₹/day", "currency"],
