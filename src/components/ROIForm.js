@@ -2,6 +2,7 @@ import {
   fuelTypeOptions,
   getDefaultFuelCost,
   sludgeUseOptions,
+  feedMaterialType,
 } from "../utils/roiCalculations";
 
 const inputSections = [
@@ -10,7 +11,14 @@ const inputSections = [
     fields: [
       { name: "clientName", label: "Client Name", type: "text" },
       { name: "clientAddress", label: "Client Address", type: "text" },
+      { name: "clientMail", label: "Client E-Mail", type: "text" },
+    ],
+  },
+  {
+    title: "Feed Material",
+    fields: [
       { name: "material", label: "Material", type: "text" },
+      { name: "materialType", label: "Material Type", type: "select", options: feedMaterialType }
     ],
   },
   {
@@ -43,11 +51,15 @@ const inputSections = [
 export default function ROIForm({ form, onChange, onReset }) {
   function handleChange(event) {
     const { name, value, type } = event.target;
+    console.log("==================", name, value, type, form)
 
     if (name === "fuelType") {
       onChange("fuelType", value);
       onChange("fuelCost", getDefaultFuelCost(value));
       return;
+    }
+    if(name === "materialType" && value === "Product") {
+      form.driedSludgeUse = "Product"
     }
 
     onChange(name, type === "number" ? Number(value) : value);
@@ -108,51 +120,63 @@ export default function ROIForm({ form, onChange, onReset }) {
         </section>
       ))}
 
-      <section className="form-section">
-        <h3>Disposal Cost</h3>
-        <div className="input-grid">
-          <label className="field">
-            <span>Disposal Cost Applicable?</span>
-            <div className="input-with-unit">
-              <select name="hasDisposalCost" value={form.hasDisposalCost} onChange={handleChange}>
-                <option value="Yes">Yes</option>
-                <option value="No">No</option>
-              </select>
-            </div>
-          </label>
 
-          {form.hasDisposalCost === "Yes" && (
+      {form.materialType === "Sludge" &&
+        (<section className="form-section">
+          <h3>Current Wet Disposal Cost</h3>
+          <div className="input-grid">
             <label className="field">
-              <span>Cost Per Kg</span>
+              <span>Disposal Cost Applicable?</span>
               <div className="input-with-unit">
-                <input
-                  name="currentDisposalCost"
-                  type="number"
-                  value={form.currentDisposalCost}
-                  onChange={handleChange}
-                  min="0"
-                  step="any"
-                />
-                <small>₹/kg</small>
+                <select name="hasDisposalCost" value={form.hasDisposalCost} onChange={handleChange}>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
               </div>
             </label>
-          )}
-        </div>
-      </section>
+
+            {form.hasDisposalCost === "Yes" && (
+              <label className="field">
+                <span>Cost Per Kg</span>
+                <div className="input-with-unit">
+                  <input
+                    name="currentDisposalCost"
+                    type="number"
+                    value={form.currentDisposalCost}
+                    onChange={handleChange}
+                    min="0"
+                    step="any"
+                  />
+                  <small>₹/kg</small>
+                </div>
+              </label>
+            )}
+          </div>
+        </section>)}
 
       <section className="form-section">
-        <h3>Dried Sludge Utilization</h3>
+        <h3>Dried {form.materialType} Utilization</h3>
         <div className="input-grid">
           <label className="field">
             <span>Use Dried Sludge As</span>
             <div className="input-with-unit">
-              <select name="driedSludgeUse" value={form.driedSludgeUse} onChange={handleChange}>
-                {sludgeUseOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
+              {form.materialType === "Sludge" ? (
+                <select name="driedSludgeUse" value={form.driedSludgeUse} onChange={handleChange}>
+                  {sludgeUseOptions.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>) :
+                (
+                  <select name="driedSludgeUse" value={form.driedSludgeUse} onChange={handleChange} disabled>
+                  {sludgeUseOptions.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+                )}
             </div>
           </label>
 

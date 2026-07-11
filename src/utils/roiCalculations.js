@@ -6,12 +6,17 @@ export const fuelCostDefaults = {
   PNG: 9,
 };
 
-export const sludgeUseOptions = ["Burn", "Product"];
+export const sludgeUseOptions = ["Burn", "Product", "Dry Disposal", "Waste"];
+
+export const feedMaterialType = ["Product", "Sludge", "Others"];
 
 export const defaultROIInput = {
   clientName: "",
   clientAddress: "",
-  material: "PRIMARY SLUDGE",
+  clientMail: "",
+
+  materialType: "Product",
+  material: "Product Name",
 
   materialFeed: 1500,
   inputMoisture: 70,
@@ -29,7 +34,7 @@ export const defaultROIInput = {
   hasDisposalCost: "Yes",
   currentDisposalCost: 3,
 
-  driedSludgeUse: "Burn",
+  driedSludgeUse: "Product",
   gcvOfDriedSludge: 4000,
   burnRecoveryCost: 1.5,
   productPrice: 10,
