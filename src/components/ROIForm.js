@@ -198,7 +198,7 @@ export default function ROIForm({ form, onChange, onReset }) {
               </label>
 
               <label className="field">
-                <span>Recovery Cost Factor</span>
+                <span>Current Fuel Cost</span>
                 <div className="input-with-unit">
                   <input
                     name="burnRecoveryCost"

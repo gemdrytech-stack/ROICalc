@@ -102,7 +102,7 @@ export function calculateROI(input) {
   const recoveryOfDriedSludgePerHour = materialDischarge;
 
   // Burn option: (GCV / 540) x recovery cost x dried kg.
-  const burnValuePerKg = safeDivide(gcvOfDriedSludge, 540) * burnRecoveryCost;
+  const burnValuePerKg = safeDivide(gcvOfDriedSludge, 4000) * burnRecoveryCost;
   const burnValuePerHour = driedSludgeUse === "Burn" ? burnValuePerKg * materialDischarge : 0;
   const burnValuePerDay = burnValuePerHour * operatingHoursPerDay;
   const burnValuePerYear = burnValuePerDay * operatingDaysPerYear;
@@ -184,16 +184,19 @@ export function calculateROI(input) {
   };
 }
 
-export function formatINR(value, maximumFractionDigits = 0) {
+export function formatINR(value) {
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",
-    maximumFractionDigits,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
   }).format(n(value));
 }
 
-export function formatNumber(value, maximumFractionDigits = 2) {
+export function formatNumber(value) {
   return new Intl.NumberFormat("en-IN", {
-    maximumFractionDigits,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+    useGrouping: true,
   }).format(n(value));
 }

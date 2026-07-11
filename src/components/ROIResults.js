@@ -52,10 +52,10 @@ function getResultSections(form) {
   if (form.driedSludgeUse === "Burn") {
     recoveryRows.push(
       ["GCV of Dried Sludge", "gcvOfDriedSludge", "kcal/kg", "input"],
-      ["Recovery Cost Factor", "burnRecoveryCost", "₹/kg steam eq.", "inputCurrency"],
-      ["Burn Value / Kg", "burnValuePerKg", "₹/kg", "currency2"],
-      ["Burn Value / Hour", "burnValuePerHour", "₹/hr", "currency"],
-      ["Burn Value / Year", "burnValuePerYear", "₹/year", "currency"]
+      ["Current Fuel Cost", "burnRecoveryCost", "₹/kg", "inputCurrency"],
+      ["Burn Fuel Save Value / Kg", "burnValuePerKg", "₹/kg", "currency2"],
+      ["Burn Fuel Save Value / Hour", "burnValuePerHour", "₹/hr", "currency"],
+      ["Burn Fuel Save Value / Year", "burnValuePerYear", "₹/year", "currency"]
     );
   } else {
     recoveryRows.push(
@@ -86,7 +86,7 @@ function valueFromRow(row, form, results) {
 
   if (type === "inputText") return value || "-";
   if (type === "currency" || type === "inputCurrency") return formatINR(value);
-  if (type === "currency2") return formatINR(value, 2);
+  if (type === "currency2") return formatINR(value);
   return formatNumber(value);
 }
 
