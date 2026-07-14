@@ -67,8 +67,7 @@ export default function App() {
             <p className="eyebrow">GEM Drytech Systems LLP</p>
             <h1>{calculatorType} Dryer ROI Calculator</h1>
             <p className="hero-text">
-              Calculate drying cost, disposal savings, fuel recovery, product value,
-              and annual ROI using the same calculation structure as the Excel sheet.
+              Calculate drying cost, disposal savings, fuel recovery, product value, and annual Return On Investment using the calculation
             </p>
           </div>
         </div>

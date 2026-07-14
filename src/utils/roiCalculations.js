@@ -8,7 +8,7 @@ export const fuelCostDefaults = {
 
 export const sludgeUseOptions = ["Burn", "Product", "Dry Disposal", "Waste"];
 
-export const feedMaterialType = ["Product", "Sludge", "Others"];
+export const feedMaterialType = ["Product", "Sludge"];
 
 export const defaultROIInput = {
   clientName: "",
@@ -18,32 +18,33 @@ export const defaultROIInput = {
   materialType: "Product",
   material: "Product Name",
 
-  materialFeed: 1500,
-  inputMoisture: 70,
-  outputMoisture: 20,
-  operatingHoursPerDay: 22,
-  operatingDaysPerYear: 340,
+  materialFeed: 0,
+  inputMoisture: 0,
+  outputMoisture: 0,
+  operatingHoursPerDay: 0,
+  operatingDaysPerYear: 0,
 
   fuelType: "Steam",
-  fuelConsumption: 1200,
+  fuelConsumption: 0,
   fuelCost: fuelCostDefaults.Steam,
 
-  electricConsumption: 53,
-  electricCost: 7.2,
+  electricConsumption: 0,
+  electricCost: 0,
 
   hasDisposalCost: "No",
-  currentDisposalCost: 3,
+  currentDisposalCost: 0,
 
   driedSludgeUse: "Product",
-  gcvOfDriedSludge: 4000,
-  burnRecoveryCost: 1.5,
-  productPrice: 10,
+  gcvOfDriedSludge: 0,
+  burnRecoveryCost: 0,
+  productPrice: 0,
+  dryDisposalCost: 0,
 };
 
-// function n(value) {
-//   const parsed = Number(value);
-//   return Number.isFinite(parsed) ? parsed : 0;
-// }
+function n(value) {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
 
 function safeDivide(numerator, denominator) {
   return denominator !== 0 ? numerator / denominator : 0;
@@ -54,22 +55,28 @@ export function getDefaultFuelCost(fuelType) {
 }
 
 export function calculateROI(input) {
-  const materialFeed = input.materialFeed;
-  const inputMoisture = input.inputMoisture;
-  const outputMoisture = input.outputMoisture;
-  const operatingHoursPerDay = input.operatingHoursPerDay;
-  const operatingDaysPerYear = input.operatingDaysPerYear;
+  const materialFeed = n(input.materialFeed);
+  const inputMoisture = n(input.inputMoisture);
+  const outputMoisture = n(input.outputMoisture);
+  const operatingHoursPerDay = n(input.operatingHoursPerDay);
+  const operatingDaysPerYear = n(input.operatingDaysPerYear);
 
-  const fuelConsumption = input.fuelConsumption;
-  const fuelCost = input.fuelCost;
-  const electricConsumption = input.electricConsumption;
-  const electricCost = input.electricCost;
+  const fuelConsumption = n(input.fuelConsumption);
+  const fuelCost = n(input.fuelCost);
+  const electricConsumption = n(input.electricConsumption);
+  const electricCost = n(input.electricCost);
   const hasDisposalCost = input.hasDisposalCost === "Yes";
-  const currentDisposalCost = hasDisposalCost ? input.currentDisposalCost : 0;
   const driedSludgeUse = input.driedSludgeUse || "Burn";
-  const gcvOfDriedSludge = input.gcvOfDriedSludge;
-  const burnRecoveryCost = input.burnRecoveryCost;
-  const productPrice = input.productPrice;
+  const currentDisposalCost = hasDisposalCost
+    ? n(input.currentDisposalCost)
+    : 0;
+
+  const gcvOfDriedSludge = n(input.gcvOfDriedSludge);
+  const burnRecoveryCost = n(input.burnRecoveryCost);
+  const productPrice = n(input.productPrice);
+  const dryDisposalCost = n(input.dryDisposalCost);
+
+
 
   const materialDischarge =
     outputMoisture < 100
@@ -101,6 +108,20 @@ export function calculateROI(input) {
 
   const recoveryOfDriedSludgePerHour = materialDischarge;
 
+  //Dry disposal option
+
+  const dryDisposalCostPerHour = driedSludgeUse === "Dry Disposal" ? materialDischarge * dryDisposalCost : 0;
+  const dryDisposalCostPerDay = dryDisposalCostPerHour * operatingHoursPerDay;
+  const dryDisposalCostPerYear = dryDisposalCostPerDay * operatingDaysPerYear;
+
+
+  const dryDisposalTotalRecovery = disposalRecoveryPerYear;
+  const dryDisposalTotalCostRecovery = dryDisposalTotalRecovery - (utilityCostPerYear + dryDisposalCostPerYear);
+
+  //Sludge Waste option
+
+//  const wasteTotalRecoveryperYear = 
+
   // Burn option: (GCV / 540) x recovery cost x dried kg.
   const burnValuePerKg = safeDivide(gcvOfDriedSludge, 4000) * burnRecoveryCost;
   const burnValuePerHour = driedSludgeUse === "Burn" ? burnValuePerKg * materialDischarge : 0;
@@ -112,9 +133,9 @@ export function calculateROI(input) {
   const productValuePerDay = productValuePerHour * operatingHoursPerDay;
   const productValuePerYear = productValuePerDay * operatingDaysPerYear;
 
-  const selectedRecoveryPerHour = burnValuePerHour + productValuePerHour;
+  const selectedRecoveryPerHour = burnValuePerHour + productValuePerHour + dryDisposalCostPerHour;
   const selectedRecoveryPerDay = burnValuePerDay + productValuePerDay;
-  const selectedRecoveryPerYear = burnValuePerYear + productValuePerYear;
+  const selectedRecoveryPerYear = burnValuePerYear + productValuePerYear + dryDisposalCostPerYear;
 
   // Gross recovery = disposal recovery, if applicable, + burn value or product value.
   const totalRecoveryPerHour = disposalRecoveryPerHour + selectedRecoveryPerHour;
@@ -181,6 +202,12 @@ export function calculateROI(input) {
     valueOfSteamRecoveredPerHour,
     productPricePerYear,
     totalHeatLoadRecovered,
+    dryDisposalCost,
+    dryDisposalCostPerHour,
+    dryDisposalCostPerYear,
+    dryDisposalCostPerDay,
+    dryDisposalTotalRecovery,
+    dryDisposalTotalCostRecovery,
   };
 }
 

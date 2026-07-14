@@ -32,13 +32,13 @@ function getResultSections(form) {
       rows: [
         ["Drying Cost - Wet Basis", "dryingCostWetBasis", "₹/kg", "currency2"],
         ["Drying Cost - Dry Basis", "dryingCostDryBasis", "₹/kg", "currency2"],
-        ["Disposal Cost Applicable", "hasDisposalCost", "-", "inputText"],
+        ...(form.materialType === "Sludge" ? [["Disposal Cost Applicable", "hasDisposalCost", "-", "inputText"]] : []),
         ...(form.hasDisposalCost === "Yes"
           ? [
-              ["Current Disposal Cost", "currentDisposalCost", "₹/kg", "inputCurrency"],
-              ["Disposal Recovery / Hour", "disposalRecoveryPerHour", "₹/hr", "currency"],
-              ["Disposal Recovery / Year", "disposalRecoveryPerYear", "₹/year", "currency"],
-            ]
+            ["Current Disposal Cost", "currentDisposalCost", "₹/kg", "inputCurrency"],
+            ["Disposal Recovery / Hour", "disposalRecoveryPerHour", "₹/hr", "currency"],
+            ["Disposal Recovery / Year", "disposalRecoveryPerYear", "₹/year", "currency"],
+          ]
           : []),
       ],
     },
@@ -52,26 +52,55 @@ function getResultSections(form) {
   if (form.driedSludgeUse === "Burn") {
     recoveryRows.push(
       ["GCV of Dried Sludge", "gcvOfDriedSludge", "kcal/kg", "input"],
-      ["Current Fuel Cost", "burnRecoveryCost", "₹/kg", "inputCurrency"],
+      ["Current Fuel Cost  - Wood / Coal", "burnRecoveryCost", "₹/kg", "inputCurrency"],
       ["Burn Fuel Save Value / Kg", "burnValuePerKg", "₹/kg", "currency2"],
       ["Burn Fuel Save Value / Hour", "burnValuePerHour", "₹/hr", "currency"],
       ["Burn Fuel Save Value / Year", "burnValuePerYear", "₹/year", "currency"]
     );
   } else {
+    if (form.driedSludgeUse === "Product") {
+      recoveryRows.push(
+        ["Product Price", "productPrice", "₹/kg", "inputCurrency"],
+        ["Product Value / Hour", "productValuePerHour", "₹/hr", "currency"],
+        ["Product Value / Year", "productValuePerYear", "₹/year", "currency"]
+      );
+    }
+    else {
+      if (form.driedSludgeUse === "Dry Disposal") {
+        recoveryRows.push(
+          ["Dry Disposal Price", "dryDisposalCost", "₹/kg", "inputCurrency"],
+          ["Dry Disposal Value / Hour", "dryDisposalCostPerHour", "₹/hr", "currency"],
+          ["Dry Disposal Value / Year", "dryDisposalCostPerYear", "₹/year", "currency"]
+        );
+      }
+    }
+  }
+
+  if (form.driedSludgeUse === "Dry Disposal") {
     recoveryRows.push(
-      ["Product Price", "productPrice", "₹/kg", "inputCurrency"],
-      ["Product Value / Hour", "productValuePerHour", "₹/hr", "currency"],
-      ["Product Value / Year", "productValuePerYear", "₹/year", "currency"]
+      ["Total Recovery / Year", "dryDisposalTotalRecovery", "₹/year", "currency"],
+      ["Operational Cost / Year", "utilityCostPerYear", "₹/year", "currency"],
+      // ["Net Recovery / Day", "netRecoveryPerDay", "₹/day", "currency"],
+      // ["Net Recovery / Year", "netRecoveryPerYear", "₹/year", "currency"],
+      ["Total Cost Recovery / Year", "dryDisposalTotalCostRecovery", "₹/year", "currency"]
+    );
+  } else {
+    recoveryRows.push(
+      ["Total Recovery / Year", "totalRecoveryPerYear", "₹/year", "currency"],
+      ["Operational Cost / Year", "utilityCostPerYear", "₹/year", "currency"],
+      // ["Net Recovery / Day", "netRecoveryPerDay", "₹/day", "currency"],
+      // ["Net Recovery / Year", "netRecoveryPerYear", "₹/year", "currency"],
+      ["Total Cost Recovery / Year", "totalCostRecoveryPerYear", "₹/year", "currency"]
     );
   }
 
-  recoveryRows.push(
-    ["Total Recovery / Year", "totalRecoveryPerYear", "₹/year", "currency"],
-    ["Operational Cost / Year", "utilityCostPerYear", "₹/year", "currency"],
-    ["Net Recovery / Day", "netRecoveryPerDay", "₹/day", "currency"],
-    ["Net Recovery / Year", "netRecoveryPerYear", "₹/year", "currency"],
-    ["Total Cost Recovery / Year", "totalCostRecoveryPerYear", "₹/year", "currency"]
-  );
+  // recoveryRows.push(
+  //   ["Total Recovery / Year", "totalRecoveryPerYear", "₹/year", "currency"],
+  //   ["Operational Cost / Year", "utilityCostPerYear", "₹/year", "currency"],
+  //   // ["Net Recovery / Day", "netRecoveryPerDay", "₹/day", "currency"],
+  //   // ["Net Recovery / Year", "netRecoveryPerYear", "₹/year", "currency"],
+  //   ["Total Cost Recovery / Year", "totalCostRecoveryPerYear", "₹/year", "currency"]
+  // );
 
   sections.push({ title: "Fuel Recovery / Product Revenue", rows: recoveryRows });
 
@@ -110,8 +139,15 @@ export default function ROIResults({ form, results }) {
           <strong>{form.clientAddress || "-"}</strong>
         </div>
         <div>
-          <span>Material</span>
-          <strong>{form.material || "-"}</strong>
+          <span>Client Email</span>
+          <strong>{form.clientMail || "-"}</strong>
+        </div>
+      </div>
+
+      <div className="product-card">
+        <div className="product-meta">
+          <span className="meta-label">Material</span>
+          <span className="meta-value material-highlight">{form.material}</span>
         </div>
       </div>
 

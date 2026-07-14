@@ -49,20 +49,49 @@ const inputSections = [
 ];
 
 export default function ROIForm({ form, onChange, onReset }) {
+
+  function sanitizeNumberInput(value) {
+    let cleaned = value.replace(/[^0-9.]/g, "");
+
+    const parts = cleaned.split(".");
+
+    if (parts.length > 2) {
+      cleaned = `${parts[0]}.${parts.slice(1).join("")}`;
+    }
+
+    if (
+      cleaned.length > 1 &&
+      cleaned.startsWith("0") &&
+      !cleaned.startsWith("0.")
+    ) {
+      cleaned = cleaned.replace(/^0+/, "");
+    }
+
+    return cleaned;
+  }
+
   function handleChange(event) {
     const { name, value, type } = event.target;
-    console.log("==================", name, value, type, form)
 
     if (name === "fuelType") {
       onChange("fuelType", value);
       onChange("fuelCost", getDefaultFuelCost(value));
       return;
     }
-    if(name === "materialType" && value === "Product") {
-      form.driedSludgeUse = "Product"
+
+    if (name === "materialType" && value === "Product") {
+      onChange("driedSludgeUse", "Product");
+      onChange("hasDisposalCost", "No");
     }
 
-    onChange(name, type === "number" ? Number(value) : value);
+    onChange(
+      name,
+      type === "number"
+        ? value === ""
+          ? ""
+          : sanitizeNumberInput(value)
+        : value
+    );
   }
 
   function renderField(field) {
@@ -169,13 +198,12 @@ export default function ROIForm({ form, onChange, onReset }) {
                   ))}
                 </select>) :
                 (
-                  <select name="driedSludgeUse" value={form.driedSludgeUse} onChange={handleChange} disabled>
-                  {sludgeUseOptions.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
+                  <input
+                    type="text"
+                    value="Product"
+                    readOnly
+                    className="w-full rounded-lg border border-gray-300 bg-gray-100 px-3 py-2 cursor-not-allowed"
+                  />
                 )}
             </div>
           </label>
@@ -198,7 +226,7 @@ export default function ROIForm({ form, onChange, onReset }) {
               </label>
 
               <label className="field">
-                <span>Current Fuel Cost</span>
+                <span>Current Fuel Cost - Wood / Coal</span>
                 <div className="input-with-unit">
                   <input
                     name="burnRecoveryCost"
@@ -208,28 +236,52 @@ export default function ROIForm({ form, onChange, onReset }) {
                     min="0"
                     step="any"
                   />
-                  <small>₹/kg steam eq.</small>
+                  <small>₹/kg</small>
                 </div>
               </label>
             </>
           ) : (
-            <label className="field">
-              <span>Product Price</span>
-              <div className="input-with-unit">
-                <input
-                  name="productPrice"
-                  type="number"
-                  value={form.productPrice}
-                  onChange={handleChange}
-                  min="0"
-                  step="any"
-                />
-                <small>₹/kg</small>
-              </div>
-            </label>
+            form.driedSludgeUse === "Dry Disposal" ?
+              (
+                <>
+                  <label className="field">
+                    <span>Dry Disposal Price</span>
+                    <div className="input-with-unit">
+                      <input
+                        name="dryDisposalCost"
+                        type="number"
+                        value={form.dryDisposalCost}
+                        onChange={handleChange}
+                        min="0"
+                        step="any"
+                      />
+                      <small>₹/kg</small>
+                    </div>
+                  </label>
+                </>
+              ) :
+              form.driedSludgeUse === "Product" ?
+                (<>
+                  <label className="field">
+                    <span>Product Price</span>
+                    <div className="input-with-unit">
+                      <input
+                        name="productPrice"
+                        type="number"
+                        value={form.productPrice}
+                        onChange={handleChange}
+                        min="0"
+                        step="any"
+                      />
+                      <small>₹/kg</small>
+                    </div>
+                  </label>
+                </>)
+                :
+                <></>
           )}
         </div>
       </section>
-    </aside>
+    </aside >
   );
 }
