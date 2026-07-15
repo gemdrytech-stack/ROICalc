@@ -41,7 +41,7 @@ select {
   justify-content: space-between;
   gap: 20px;
   align-items: center;
-  padding: 30px;
+  padding: 15px;
   color: #ffffff;
   background: linear-gradient(135deg, #8e1c1c, #c62828 58%, #d89b16);
   border-radius: 24px;
@@ -77,28 +77,35 @@ select {
 
 .header-website{
   display: flex;
-  gap: 10px;
+  gap: 1rem;
   font-size: 18px;
+}
+
+.header-website-p{
+  margin: 0;
 }
 
 .website-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 16px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, .25);
+  /* padding: 4px 16px;
+  border-radius: 999px; */
+  /* background: rgba(255, 255, 255, 0.12); 
+  border: 1px solid rgba(255, 255, 255, .25); */
   color: #fff;
   text-decoration: none;
   font-size: 18px;
   font-weight: 600;
   transition: all .25s ease;
 }
+.address{
+  gap: 10px;
+}
 
 .website-link:hover {
-  background: #ffffff;
-  color: #b22222;
+  /* background: #ffffff; */
+  /* color: #b22222; */
   transform: translateY(-2px);
   box-shadow: 0 8px 18px rgba(0, 0, 0, .18);
 }

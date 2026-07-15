@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import {  FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 import logo from "./assets/hderlgo.png";
 import ROIForm from "./components/ROIForm";
 import ROIResults from "./components/ROIResults";
@@ -310,16 +310,20 @@ export default function App() {
               Calculate drying cost, disposal savings, fuel recovery, product value, and annual Return On Investment using the calculation
             </p>
             <div className="header-website">
-              <p>visit our website</p>
-            <a
-              href="https://gemdrytech.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="website-link"
-            >
-              🌐 www.gemdrytech.com
-            </a>
-          </div>
+              <p>visit our website :</p>
+              <a
+                href="https://gemdrytech.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="website-link"
+              >
+                🌐 www.gemdrytech.com
+              </a>
+            </div>
+            <div className="header-website address">
+              <div>Address:</div>
+              <p className="header-website-p">Park Street area, Kolkata, West Bengal 700071</p>
+            </div>
           </div>
         </div>
 
