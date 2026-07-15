@@ -304,7 +304,13 @@ export default function App() {
         <div className="hero-brand">
           <img src={logo} alt="GEM Drytech Systems LLP" className="brand-logo" />
           <div>
-            <p className="eyebrow">GEM Drytech Systems LLP</p>
+            {/* <p className="eyebrow">GEM Drytech Systems LLP</p> */}
+            <h1>{calculatorType} Dryer ROI Calculator</h1>
+            <p className="hero-text">
+              Calculate drying cost, disposal savings, fuel recovery, product value, and annual Return On Investment using the calculation
+            </p>
+            <div className="header-website">
+              <p>visit our website</p>
             <a
               href="https://gemdrytech.com/"
               target="_blank"
@@ -313,10 +319,7 @@ export default function App() {
             >
               🌐 www.gemdrytech.com
             </a>
-            <h1>{calculatorType} Dryer ROI Calculator</h1>
-            <p className="hero-text">
-              Calculate drying cost, disposal savings, fuel recovery, product value, and annual Return On Investment using the calculation
-            </p>
+          </div>
           </div>
         </div>
 
@@ -348,10 +351,10 @@ export default function App() {
         </div>
       </header>
 
-      <section className="brand-band no-print">
+      {/* <section className="brand-band no-print">
         <Calculator size={22} />
         <span>Dried & Tested — Proven, not Assumed.</span>
-      </section>
+      </section> */}
 
       <ROISummaryCards results={results} />
 
