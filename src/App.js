@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Calculator, FileText } from "lucide-react";
+import {  FileText } from "lucide-react";
 import logo from "./assets/hderlgo.png";
 import ROIForm from "./components/ROIForm";
 import ROIResults from "./components/ROIResults";
