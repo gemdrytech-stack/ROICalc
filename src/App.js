@@ -328,7 +328,7 @@ export default function App() {
             onClick={handlePrint}
           >
             <FileText size={18} />
-            Download Customised PDF
+            Download PDF
           </button>
           {/* <div className="pdf-render-container">
             <PDFReport form={form} results={results} />
