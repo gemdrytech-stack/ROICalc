@@ -508,6 +508,275 @@ tr:last-child td {
   font-weight: 500;
 }
 
+/*  PDF design */
+
+/* Keep the PDF report outside the visible screen */
+.pdf-render-container {
+  position: fixed;
+  top: 0;
+  left: -20000px;
+  width: 794px;
+  pointer-events: none;
+  background: #ffffff;
+}
+
+.pdf-report {
+  width: 794px;
+  background: #ffffff;
+  color: #2b2b2b;
+}
+
+.pdf-page {
+  position: relative;
+  width: 794px;
+  min-height: 1123px;
+  padding: 86px 52px 70px;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      rgba(255, 255, 255, 0.965),
+      rgba(255, 255, 255, 0.965)
+    ),
+    #ffffff;
+}
+
+/* Company header */
+
+.pdf-company-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 10px 44px;
+  color: #ffffff;
+  background: linear-gradient(
+    120deg,
+    #8e1c1c,
+    #c62828 70%,
+    #d89b16
+  );
+  border-bottom: 4px solid #d89b16;
+}
+
+.pdf-logo {
+  width: 150px;
+  max-height: 48px;
+  object-fit: contain;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: #ffffff;
+}
+
+.pdf-header-content {
+  flex: 1;
+}
+
+.pdf-header-content h1 {
+  margin: 0 0 2px;
+  font-size: 18px;
+  letter-spacing: 0.03em;
+}
+
+.pdf-header-content p,
+.pdf-header-content a {
+  margin: 0;
+  color: #ffffff;
+  font-size: 10px;
+  text-decoration: none;
+}
+
+/* Company footer */
+
+.pdf-company-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 42px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 42px;
+  color: #ffffff;
+  background: #a91f23;
+  border-top: 3px solid #d89b16;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* Report title */
+
+.pdf-report-title {
+  margin-bottom: 22px;
+  padding: 18px 20px;
+  border-left: 6px solid #d89b16;
+  background: #fff4e5;
+}
+
+.pdf-report-title h2 {
+  margin: 0 0 6px;
+  color: #a91f23;
+  font-size: 24px;
+}
+
+.pdf-report-title p {
+  margin: 0;
+  color: #6f625a;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Remove screen panel appearance from PDF */
+
+.pdf-result-panel {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.pdf-result-panel .table-section {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.pdf-result-panel .table-wrap {
+  overflow: visible;
+  border-radius: 8px;
+}
+
+.pdf-result-panel table {
+  font-size: 10px;
+}
+
+.pdf-result-panel th,
+.pdf-result-panel td {
+  padding: 7px 9px;
+}
+
+.pdf-result-panel th {
+  color: #ffffff;
+  background: #a91f23;
+}
+
+.pdf-result-panel tbody tr:nth-child(even) {
+  background: #fff7ed;
+}
+
+/* Dryer portfolio */
+
+.dryer-portfolio-page {
+  background:
+    linear-gradient(
+      rgba(255, 255, 255, 0.97),
+      rgba(255, 255, 255, 0.97)
+    ),
+    #ffffff;
+}
+
+.pdf-page-body {
+  position: relative;
+  z-index: 2;
+}
+
+.dryer-portfolio-heading {
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.dryer-portfolio-heading > span {
+  display: block;
+  margin-bottom: 5px;
+  color: #d89b16;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.dryer-portfolio-heading h2 {
+  margin: 0 0 7px;
+  color: #a91f23;
+  font-size: 25px;
+}
+
+.dryer-portfolio-heading p {
+  max-width: 610px;
+  margin: 0 auto;
+  color: #6f625a;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.dryer-image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
+}
+
+.dryer-image-card {
+  display: flex;
+  min-height: 164px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #eaded2;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(142, 28, 28, 0.08);
+  break-inside: avoid;
+}
+
+.dryer-image-wrapper {
+  display: flex;
+  height: 108px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background: linear-gradient(145deg, #ffffff, #fff8ef);
+}
+
+.dryer-portfolio-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.dryer-card-bottom {
+  display: flex;
+  min-height: 53px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 9px;
+  border-top: 3px solid #d89b16;
+  background: #fffaf4;
+}
+
+.dryer-number {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  flex: 0 0 27px;
+  border-radius: 50%;
+  color: #ffffff;
+  background: #a91f23;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.dryer-card-bottom h3 {
+  margin: 0;
+  color: #343434;
+  font-size: 10px;
+  line-height: 1.25;
+}
+
 
 @media (max-width: 1120px) {
 

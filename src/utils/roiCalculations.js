@@ -11,8 +11,12 @@ export const sludgeUseOptions = ["Burn", "Product", "Dry Disposal", "Waste"];
 export const feedMaterialType = ["Product", "Sludge"];
 
 export const defaultROIInput = {
+  firstName: "",
+  lastName: "",
+  phno: 0,
+
   clientName: "",
-  clientAddress: "",
+  clientAddress: "",  
   clientMail: "",
 
   materialType: "Product",

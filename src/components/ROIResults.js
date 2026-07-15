@@ -118,11 +118,11 @@ function valueFromRow(row, form, results) {
   return formatNumber(value);
 }
 
-export default function ROIResults({ form, results }) {
+export default function ROIResults({ form, results,  pdfMode = false }) {
   const resultSections = getResultSections(form);
 
   return (
-    <section className="panel result-panel">
+    <section className={`panel result-panel ${pdfMode ? "pdf-result-panel" : ""}`}>
       <div className="report-header print-only-block">
         <h1>GEM DRYTECH SYSTEMS LLP</h1>
         <p>Kolkata, West Bengal, India</p>
@@ -130,6 +130,18 @@ export default function ROIResults({ form, results }) {
       </div>
 
       <div className="client-strip">
+        <div>
+          <span>First Name</span>
+          <strong>{form.firstName || "-"}</strong>
+        </div>
+        <div>
+          <span>Last Name</span>
+          <strong>{form.lastName || "-"}</strong>
+        </div>
+        <div>
+          <span>Phone Number</span>
+          <strong>{form.phno || "-"}</strong>
+        </div>
         <div>
           <span>Client Name</span>
           <strong>{form.clientName || "-"}</strong>

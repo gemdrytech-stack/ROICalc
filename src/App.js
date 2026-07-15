@@ -8,6 +8,8 @@ import { calculateROI, defaultROIInput } from "./utils/roiCalculations";
 // import { FaBoxOpen } from "react-icons/fa";
 // import { MdWaterDrop } from "react-icons/md";
 import "./App.css"
+import PDFReport from "./components/PDFReport";
+import { generateCustomPDF } from "./utils/generatePDF";
 
 export default function App() {
   const [form, setForm] = useState(defaultROIInput);
@@ -24,14 +26,13 @@ export default function App() {
     setForm(defaultROIInput);
   }
 
-  const handlePrint = () => {
+  async function handlePrint() {
     const isValid = validateForm();
 
     if (!isValid) {
       setTimeout(() => {
-        const firstInvalidField = document.querySelector(
-          ".input-error"
-        );
+        const firstInvalidField =
+          document.querySelector(".input-error");
 
         firstInvalidField?.scrollIntoView({
           behavior: "smooth",
@@ -44,8 +45,16 @@ export default function App() {
       return;
     }
 
-    window.print();
-  };
+    try {
+      await generateCustomPDF(form.clientName);
+    } catch (error) {
+      console.error("PDF generation failed:", error);
+
+      alert(
+        "The PDF could not be generated. Please check the report and try again."
+      );
+    }
+  }
 
   // if (!calculatorType) {
   //   return (
@@ -81,8 +90,20 @@ export default function App() {
   const validateForm = () => {
     const newErrors = {};
 
+    if (!form.firstName.trim()) {
+      newErrors.firstName = "First name is required.";
+    }
+
+    if (!form.lastName.trim()) {
+      newErrors.lastName = "Last name is required.";
+    }
+
+    if (!form.phno || form.phno.trim() === "" || !/^\+?[0-9\s\-()]{10,15}$/.test(form.phno)) {
+      newErrors.phno = "A valid phone number is required.";
+    }
+
     if (!form.clientName.trim()) {
-      newErrors.clientName = "Client name is required.";
+      newErrors.clientName = "Company name is required.";
     }
 
     if (!form.clientAddress.trim()) {
@@ -287,10 +308,10 @@ export default function App() {
           </div>
         </div>
 
-        <div className="hero-actions">
-          {/* <button type="button" className="primary-btn" onClick={handlePrint}>
+        {/* <div className="hero-actions">
+          <button type="button" className="primary-btn" onClick={handlePrint}>
             <FileText size={18} /> Print / Save PDF
-          </button> */}
+          </button>
           <button
             type="button"
             className="primary-btn"
@@ -299,6 +320,19 @@ export default function App() {
           >
             <FileText size={18} /> Print / Save PDF
           </button>
+        </div> */}
+        <div className="hero-actions">
+          <button
+            type="button"
+            className="primary-btn"
+            onClick={handlePrint}
+          >
+            <FileText size={18} />
+            Download Customised PDF
+          </button>
+          {/* <div className="pdf-render-container">
+            <PDFReport form={form} results={results} />
+          </div> */}
         </div>
       </header>
 
@@ -324,6 +358,21 @@ export default function App() {
           results={results}
           calculatorType={calculatorType}
         />
+
+        <div className="pdf-render-container" aria-hidden="true">
+  <PDFReport
+    form={form}
+    results={results}
+    calculatorType={calculatorType}
+  />
+</div>
+
+        <div className="pdf-render-container">
+          <PDFReport form={form} results={results} />
+        </div>
+      </div>
+      <div className="pdf-render-container">
+        <PDFReport form={form} results={results} />
       </div>
     </main>
   );

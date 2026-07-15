@@ -9,7 +9,10 @@ const inputSections = [
   {
     title: "Client Details",
     fields: [
-      { name: "clientName", label: "Client Name", type: "text" },
+      { name: "firstName", label: "First Name", type: "text" },
+      { name: "lastName", label: "Last Name", type: "text" },
+      { name: "phno", label: "Phone Number", type: "number" },
+      { name: "clientName", label: "Company Name", type: "text" },
       { name: "clientAddress", label: "Client Address", type: "text" },
       { name: "clientMail", label: "Client E-Mail", type: "email" },
     ],
