@@ -140,7 +140,7 @@ export default function ROIResults({ form, results,  pdfMode = false }) {
         </div>
         <div>
           <span>Phone Number</span>
-          <strong>{form.phno || "-"}</strong>
+          <strong>{form.phno ? `${form.clientCountryCode} ${form.phno}` : "-"}</strong>
         </div>
         <div>
           <span>Client Name</span>

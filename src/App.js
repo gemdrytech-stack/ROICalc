@@ -98,8 +98,12 @@ export default function App() {
       newErrors.lastName = "Last name is required.";
     }
 
-    if (!form.phno || form.phno.trim() === "" || !/^\+?[0-9\s\-()]{10,15}$/.test(form.phno)) {
-      newErrors.phno = "A valid phone number is required.";
+    if (!form.clientCountryCode) {
+      newErrors.clientCountryCode = "Please select a country code.";
+    }
+
+    if (!form.phno || !/^[0-9]{6,15}$/.test(form.phno)) {
+      newErrors.phno = "Enter a valid phone number containing 6 to 15 digits.";
     }
 
     if (!form.clientName.trim()) {
@@ -301,6 +305,14 @@ export default function App() {
           <img src={logo} alt="GEM Drytech Systems LLP" className="brand-logo" />
           <div>
             <p className="eyebrow">GEM Drytech Systems LLP</p>
+            <a
+              href="https://gemdrytech.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="website-link"
+            >
+              🌐 www.gemdrytech.com
+            </a>
             <h1>{calculatorType} Dryer ROI Calculator</h1>
             <p className="hero-text">
               Calculate drying cost, disposal savings, fuel recovery, product value, and annual Return On Investment using the calculation
@@ -360,12 +372,12 @@ export default function App() {
         />
 
         <div className="pdf-render-container" aria-hidden="true">
-  <PDFReport
-    form={form}
-    results={results}
-    calculatorType={calculatorType}
-  />
-</div>
+          <PDFReport
+            form={form}
+            results={results}
+            calculatorType={calculatorType}
+          />
+        </div>
 
         <div className="pdf-render-container">
           <PDFReport form={form} results={results} />

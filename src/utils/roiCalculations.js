@@ -13,7 +13,8 @@ export const feedMaterialType = ["Product", "Sludge"];
 export const defaultROIInput = {
   firstName: "",
   lastName: "",
-  phno: 0,
+  clientCountryCode: "+91",
+  phno: "",
 
   clientName: "",
   clientAddress: "",  

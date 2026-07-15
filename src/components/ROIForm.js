@@ -5,13 +5,47 @@ import {
   feedMaterialType,
 } from "../utils/roiCalculations";
 
+
+const countryCodeOptions = [
+  { country: "India", code: "+91" },
+  { country: "United States", code: "+1" },
+  { country: "Canada", code: "+1" },
+  { country: "United Kingdom", code: "+44" },
+  { country: "Germany", code: "+49" },
+  { country: "France", code: "+33" },
+  { country: "Italy", code: "+39" },
+  { country: "Spain", code: "+34" },
+  { country: "Netherlands", code: "+31" },
+  { country: "Belgium", code: "+32" },
+  { country: "Saudi Arabia", code: "+966" },
+  { country: "United Arab Emirates", code: "+971" },
+  { country: "Qatar", code: "+974" },
+  { country: "Oman", code: "+968" },
+  { country: "Kuwait", code: "+965" },
+  { country: "Bahrain", code: "+973" },
+  { country: "Indonesia", code: "+62" },
+  { country: "Malaysia", code: "+60" },
+  { country: "Singapore", code: "+65" },
+  { country: "Thailand", code: "+66" },
+  { country: "Vietnam", code: "+84" },
+  { country: "Philippines", code: "+63" },
+  { country: "Japan", code: "+81" },
+  { country: "China", code: "+86" },
+  { country: "Australia", code: "+61" },
+  { country: "New Zealand", code: "+64" },
+  { country: "South Africa", code: "+27" },
+  { country: "Brazil", code: "+55" },
+  { country: "Chile", code: "+56" },
+  { country: "Mexico", code: "+52" },
+  { country: "Russia", code: "+7" },
+];
+
 const inputSections = [
   {
     title: "Client Details",
     fields: [
       { name: "firstName", label: "First Name", type: "text" },
       { name: "lastName", label: "Last Name", type: "text" },
-      { name: "phno", label: "Phone Number", type: "number" },
       { name: "clientName", label: "Company Name", type: "text" },
       { name: "clientAddress", label: "Client Address", type: "text" },
       { name: "clientMail", label: "Client E-Mail", type: "email" },
@@ -76,6 +110,11 @@ export default function ROIForm({ form, onChange, onReset, errors }) {
 
   function handleChange(event) {
     const { name, value, type } = event.target;
+
+    if (name === "phno") {
+      onChange("phno", value.replace(/\D/g, "").slice(0, 15));
+      return;
+    }
 
     if (name === "fuelType") {
       onChange("fuelType", value);
@@ -179,6 +218,55 @@ export default function ROIForm({ form, onChange, onReset, errors }) {
                 )}
               </label>
             ))}
+
+            {section.title === "Client Details" && (
+              <label className="field phone-field">
+                <span>Phone Number</span>
+                <div
+                  className={`phone-input-group ${
+                    errors.clientCountryCode || errors.phno
+                      ? "phone-input-error"
+                      : ""
+                  }`}
+                >
+                  <select
+                    name="clientCountryCode"
+                    value={form.clientCountryCode}
+                    onChange={handleChange}
+                    className="country-code-select"
+                    aria-label="Country code"
+                    required
+                  >
+                    {countryCodeOptions.map((item) => (
+                      <option
+                        key={`${item.country}-${item.code}`}
+                        value={item.code}
+                      >
+                        {item.country} ({item.code})
+                      </option>
+                    ))}
+                  </select>
+
+                  <input
+                    name="phno"
+                    type="tel"
+                    value={form.phno}
+                    onChange={handleChange}
+                    placeholder="Enter phone number"
+                    inputMode="numeric"
+                    autoComplete="tel-national"
+                    className={errors.phno ? "input-error" : ""}
+                    required
+                  />
+                </div>
+
+                {(errors.clientCountryCode || errors.phno) && (
+                  <span className="error-message">
+                    {errors.clientCountryCode || errors.phno}
+                  </span>
+                )}
+              </label>
+            )}
           </div>
         </section>
       ))}
