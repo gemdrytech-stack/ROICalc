@@ -490,6 +490,23 @@ tr:last-child td {
         left:150%;
     }
 }
+.input-error {
+  border: 1px solid #dc2626 !important;
+  background-color: #fff7f7;
+}
+
+.input-error:focus {
+  outline: 2px solid rgba(220, 38, 38, 0.2);
+  border-color: #dc2626 !important;
+}
+
+.error-message {
+  display: block;
+  margin-top: 4px;
+  color: #f35050 !important;
+  font-size: 12px;
+  font-weight: 500;
+}
 
 
 @media (max-width: 1120px) {

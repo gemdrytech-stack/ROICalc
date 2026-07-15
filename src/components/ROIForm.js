@@ -11,7 +11,7 @@ const inputSections = [
     fields: [
       { name: "clientName", label: "Client Name", type: "text" },
       { name: "clientAddress", label: "Client Address", type: "text" },
-      { name: "clientMail", label: "Client E-Mail", type: "text" },
+      { name: "clientMail", label: "Client E-Mail", type: "email" },
     ],
   },
   {
@@ -48,7 +48,8 @@ const inputSections = [
   },
 ];
 
-export default function ROIForm({ form, onChange, onReset }) {
+
+export default function ROIForm({ form, onChange, onReset, errors }) {
 
   function sanitizeNumberInput(value) {
     let cleaned = value.replace(/[^0-9.]/g, "");
@@ -97,25 +98,50 @@ export default function ROIForm({ form, onChange, onReset }) {
   function renderField(field) {
     if (field.type === "select") {
       return (
-        <select name={field.name} value={form[field.name]} onChange={handleChange}>
-          {field.options.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </select>
+        <>
+          <select
+            name={field.name}
+            value={form[field.name]}
+            onChange={handleChange}
+            className={errors[field.name] ? "input-error" : ""}
+            required
+          >
+            <option value="">Select an option</option>
+
+            {field.options.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </>
       );
     }
 
     return (
-      <input
-        name={field.name}
-        type={field.type || "number"}
-        value={form[field.name]}
-        onChange={handleChange}
-        min={field.type === "text" ? undefined : 0}
-        step={field.type === "text" ? undefined : "any"}
-      />
+      <>
+        <input
+          name={field.name}
+          type={field.type || "number"}
+          value={form[field.name]}
+          onChange={handleChange}
+          min={field.type === "text" || field.type === "email" ? undefined : 0}
+          max={
+            field.name === "inputMoisture" ||
+              field.name === "outputMoisture"
+              ? 100
+              : undefined
+          }
+          step={
+            field.type === "text" || field.type === "email"
+              ? undefined
+              : "any"
+          }
+          className={errors[field.name] ? "input-error" : ""}
+          required
+        />
+      </>
+
     );
   }
 
@@ -143,6 +169,11 @@ export default function ROIForm({ form, onChange, onReset }) {
                   {renderField(field)}
                   {field.unit && <small>{field.unit}</small>}
                 </div>
+                {errors[field.name] && (
+                  <span className="error-message">
+                    {errors[field.name]}
+                  </span>
+                )}
               </label>
             ))}
           </div>
@@ -175,6 +206,7 @@ export default function ROIForm({ form, onChange, onReset }) {
                     onChange={handleChange}
                     min="0"
                     step="any"
+                    required={form.hasDisposalCost === "Yes"}
                   />
                   <small>₹/kg</small>
                 </div>
@@ -220,6 +252,7 @@ export default function ROIForm({ form, onChange, onReset }) {
                     onChange={handleChange}
                     min="0"
                     step="any"
+                    required={form.driedSludgeUse === "Burn"}
                   />
                   <small>kcal/kg</small>
                 </div>
@@ -235,6 +268,7 @@ export default function ROIForm({ form, onChange, onReset }) {
                     onChange={handleChange}
                     min="0"
                     step="any"
+                    required={form.driedSludgeUse === "Burn"}
                   />
                   <small>₹/kg</small>
                 </div>
@@ -254,6 +288,7 @@ export default function ROIForm({ form, onChange, onReset }) {
                         onChange={handleChange}
                         min="0"
                         step="any"
+                        required={form.driedSludgeUse === "Dry Disposal"}
                       />
                       <small>₹/kg</small>
                     </div>
@@ -272,6 +307,7 @@ export default function ROIForm({ form, onChange, onReset }) {
                         onChange={handleChange}
                         min="0"
                         step="any"
+                        required={form.driedSludgeUse === "Product"}
                       />
                       <small>₹/kg</small>
                     </div>
