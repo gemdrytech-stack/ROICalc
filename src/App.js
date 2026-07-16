@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { FileText } from "lucide-react";
-import logo from "./assets/hderlgo.png";
+import { FileText, Calculator } from "lucide-react";
+import logo from "./assets/logo.jpeg";
 import ROIForm from "./components/ROIForm";
 import ROIResults from "./components/ROIResults";
 import ROISummaryCards from "./components/ROISummaryCards";
@@ -302,10 +302,11 @@ export default function App() {
     <main className="app-shell">
       <header className="hero no-print">
         <div className="hero-brand">
-          <img src={logo} alt="GEM Drytech Systems LLP" className="brand-logo" />
+          <img src={logo} alt="GEM Drytech Systems LLP" className="brand-logo"/>
           <div>
             {/* <p className="eyebrow">GEM Drytech Systems LLP</p> */}
             <h1>{calculatorType} Dryer ROI Calculator</h1>
+            <h3> GEM DRYTECH SYSTEMS LLP</h3>
             <p className="hero-text">
               Calculate drying cost, disposal savings, fuel recovery, product value, and annual Return On Investment using the calculation
             </p>
@@ -355,10 +356,10 @@ export default function App() {
         </div>
       </header>
 
-      {/* <section className="brand-band no-print">
+      <section className="brand-band no-print">
         <Calculator size={22} />
         <span>Dried & Tested — Proven, not Assumed.</span>
-      </section> */}
+      </section>
 
       <ROISummaryCards results={results} />
 

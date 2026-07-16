@@ -57,9 +57,9 @@ select {
 }
 
 .brand-logo {
-  width: 600px;
+  width: 13rem;
   max-width: 34vw;
-  height: auto;
+  height: 13rem;
   object-fit: contain;
   padding: 8px 12px;
   border-radius: 16px;
