@@ -1,4 +1,4 @@
-import { formatINR, formatNumber } from "../utils/roiCalculations";
+import { formatCurrency, formatNumber } from "../utils/roiCalculations";
 
 const cards = [
   {
@@ -31,13 +31,13 @@ const cards = [
   },
 ];
 
-export default function ROISummaryCards({ results }) {
+export default function ROISummaryCards({ results, currency = "INR" }) {
   return (
     <section className="summary-grid">
       {cards.map((card) => {
         const value =
           card.type === "currency"
-            ? formatINR(results[card.key])
+            ? formatCurrency(results[card.key], currency)
             : `${formatNumber(results[card.key])} ${card.unit}`;
 
         return (

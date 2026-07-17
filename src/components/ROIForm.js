@@ -4,6 +4,7 @@ import {
   sludgeUseOptions,
   feedMaterialType,
 } from "../utils/roiCalculations";
+import { currencyCodes, getCurrencyName, getCurrencySymbol } from "../utils/currencies";
 
 
 const countryCodeOptions = [
@@ -78,9 +79,10 @@ const inputSections = [
         options: fuelTypeOptions,
       },
       { name: "fuelConsumption", label: "Fuel Consumption", unit: "kg/hr or SCM/hr" },
-      { name: "fuelCost", label: "Fuel Cost", unit: "₹/kg or ₹/SCM" },
+      { name: "fuelCost", label: "Fuel Cost", priceUnit: "/kg or /SCM" },
       { name: "electricConsumption", label: "Electric Consumption", unit: "kWh" },
-      { name: "electricCost", label: "Electric Cost", unit: "₹/kWh" },
+      { name: "electricCost", label: "Electric Cost", priceUnit: "/kWh" },
+      { name: "rawMaterialCost", label: "Raw Material Cost", priceUnit: "/kWh" },
     ],
   },
 ];
@@ -204,12 +206,27 @@ export default function ROIForm({ form, onChange, onReset, errors }) {
           <h3>{section.title}</h3>
 
           <div className="input-grid">
+            {section.title === "Utility / Operational Cost" && (
+              <label className="field">
+                <span>Currency</span>
+                <div className="input-with-unit">
+                  <select name="currency" value={form.currency} onChange={handleChange} required>
+                    {currencyCodes.map((code) => (
+                      <option key={code} value={code}>
+                        {code} — {getCurrencyName(code)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </label>
+            )}
             {section.fields.map((field) => (
               <label key={field.name} className="field">
                 <span>{field.label}</span>
                 <div className="input-with-unit">
                   {renderField(field)}
                   {field.unit && <small>{field.unit}</small>}
+                  {field.priceUnit && <small>{getCurrencySymbol(form.currency)}{field.priceUnit}</small>}
                 </div>
                 {errors[field.name] && (
                   <span className="error-message">
@@ -299,7 +316,7 @@ export default function ROIForm({ form, onChange, onReset, errors }) {
                     step="any"
                     required={form.hasDisposalCost === "Yes"}
                   />
-                  <small>₹/kg</small>
+                  <small>{getCurrencySymbol(form.currency)}/kg</small>
                 </div>
               </label>
             )}
@@ -361,7 +378,7 @@ export default function ROIForm({ form, onChange, onReset, errors }) {
                     step="any"
                     required={form.driedSludgeUse === "Burn"}
                   />
-                  <small>₹/kg</small>
+                  <small>{getCurrencySymbol(form.currency)}/kg</small>
                 </div>
               </label>
             </>
@@ -381,7 +398,7 @@ export default function ROIForm({ form, onChange, onReset, errors }) {
                         step="any"
                         required={form.driedSludgeUse === "Dry Disposal"}
                       />
-                      <small>₹/kg</small>
+                      <small>{getCurrencySymbol(form.currency)}/kg</small>
                     </div>
                   </label>
                 </>
@@ -400,7 +417,7 @@ export default function ROIForm({ form, onChange, onReset, errors }) {
                         step="any"
                         required={form.driedSludgeUse === "Product"}
                       />
-                      <small>₹/kg</small>
+                      <small>{getCurrencySymbol(form.currency)}/kg</small>
                     </div>
                   </label>
                 </>)

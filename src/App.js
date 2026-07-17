@@ -201,6 +201,11 @@ export default function App() {
         "Electricity cost must be greater than zero.";
     }
 
+    if (!form.rawMaterialCost || Number(form.rawMaterialCost) < 0) {
+      newErrors.rawMaterialCost =
+        "Raw Material cost must be greater than zero.";
+    }
+
     if (
       form.materialType === "Sludge" &&
       form.hasDisposalCost === "Yes" &&
@@ -361,7 +366,7 @@ export default function App() {
         <span>Dried & Tested — Proven, not Assumed.</span>
       </section>
 
-      <ROISummaryCards results={results} />
+      <ROISummaryCards results={results} currency={form.currency} />
 
       <div className="main-grid">
         <ROIForm

@@ -1,4 +1,4 @@
-import { formatINR, formatNumber } from "../utils/roiCalculations";
+import { formatCurrency, formatNumber } from "../utils/roiCalculations";
 
 function getResultSections(form) {
   const sections = [
@@ -22,13 +22,15 @@ function getResultSections(form) {
         ["Electric Consumption", "electricConsumption", "kWh", "input"],
         ["Electric Cost / Unit", "electricCost", "₹/kWh", "inputCurrency"],
         ["Electric Cost / Hour", "electricCostPerHour", "₹/hr", "currency"],
+        ["Raw Material Cost / Unit", "rawMaterialCost", "₹/kwh", "inputCurrency"],
+        ["Raw Material Cost / Hour", "rawMaterialCostPerHour", "₹/hr", "currency"],
         ["Total Utility Cost / Hour", "totalUtilityCostPerHour", "₹/hr", "currency"],
         ["Utility Cost / Day", "utilityCostPerDay", "₹/day", "currency"],
         ["Utility Cost / Year", "utilityCostPerYear", "₹/year", "currency"],
       ],
     },
     {
-      title: "Drying Cost and Disposal Savings",
+      title: `Drying Cost ${form.materialType === "Sludge" ? 'and Disposal Savings' : ""}`,
       rows: [
         ["Drying Cost - Wet Basis", "dryingCostWetBasis", "₹/kg", "currency2"],
         ["Drying Cost - Dry Basis", "dryingCostDryBasis", "₹/kg", "currency2"],
@@ -113,12 +115,12 @@ function valueFromRow(row, form, results) {
   const value = source[key];
 
   if (type === "inputText") return value || "-";
-  if (type === "currency" || type === "inputCurrency") return formatINR(value);
-  if (type === "currency2") return formatINR(value);
+  if (type === "currency" || type === "inputCurrency") return formatCurrency(value, form.currency);
+  if (type === "currency2") return formatCurrency(value, form.currency);
   return formatNumber(value);
 }
 
-export default function ROIResults({ form, results,  pdfMode = false }) {
+export default function ROIResults({ form, results, pdfMode = false }) {
   const resultSections = getResultSections(form);
 
   return (

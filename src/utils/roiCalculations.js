@@ -14,14 +14,15 @@ export const defaultROIInput = {
   firstName: "",
   lastName: "",
   clientCountryCode: "+91",
+  currency: "INR",
   phno: "",
 
   clientName: "",
-  clientAddress: "",  
+  clientAddress: "",
   clientMail: "",
 
   materialType: "Product",
-  material: "Product Name",
+  material: "",
 
   materialFeed: 0,
   inputMoisture: 0,
@@ -35,6 +36,7 @@ export const defaultROIInput = {
 
   electricConsumption: 0,
   electricCost: 0,
+  rawMaterialCost: 0,
 
   hasDisposalCost: "No",
   currentDisposalCost: 0,
@@ -70,6 +72,7 @@ export function calculateROI(input) {
   const fuelCost = n(input.fuelCost);
   const electricConsumption = n(input.electricConsumption);
   const electricCost = n(input.electricCost);
+  const rawMaterialCost = n(input.rawMaterialCost);
   const hasDisposalCost = input.hasDisposalCost === "Yes";
   const driedSludgeUse = input.driedSludgeUse || "Burn";
   const currentDisposalCost = hasDisposalCost
@@ -94,7 +97,10 @@ export function calculateROI(input) {
   const totalFuelCostPerHour = fuelConsumption * fuelCost;
 
   const electricCostPerHour = electricConsumption * electricCost;
-  const totalUtilityCostPerHour = electricCostPerHour + totalFuelCostPerHour;
+  const rawMaterialCostPerHour = materialDischarge * rawMaterialCost;
+
+  const totalUtilityCostPerHour = electricCostPerHour + totalFuelCostPerHour + rawMaterialCostPerHour;
+
   const utilityCostPerDay = totalUtilityCostPerHour * operatingHoursPerDay;
   const utilityCostPerYear = utilityCostPerDay * operatingDaysPerYear;
 
@@ -125,7 +131,7 @@ export function calculateROI(input) {
 
   //Sludge Waste option
 
-//  const wasteTotalRecoveryperYear = 
+  //  const wasteTotalRecoveryperYear = 
 
   // Burn option: (GCV / 540) x recovery cost x dried kg.
   const burnValuePerKg = safeDivide(gcvOfDriedSludge, 4000) * burnRecoveryCost;
@@ -171,6 +177,7 @@ export function calculateROI(input) {
     totalFuelCostPerHour,
     totalSteamCostPerHour,
     electricCostPerHour,
+    rawMaterialCostPerHour,
     totalUtilityCostPerHour,
     utilityCostPerDay,
     utilityCostPerYear,
@@ -216,14 +223,16 @@ export function calculateROI(input) {
   };
 }
 
-export function formatINR(value) {
-  return new Intl.NumberFormat("en-IN", {
+export function formatCurrency(value, currency = "INR") {
+  return new Intl.NumberFormat(undefined, {
     style: "currency",
-    currency: "INR",
+    currency,
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   }).format(value);
 }
+
+export const formatINR = (value) => formatCurrency(value, "INR");
 
 export function formatNumber(value) {
   return new Intl.NumberFormat("en-IN", {
