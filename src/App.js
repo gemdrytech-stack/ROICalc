@@ -346,7 +346,7 @@ export default function App() {
             <FileText size={18} /> Print / Save PDF
           </button>
         </div> */}
-        <div className="hero-actions">
+        <div className="hero-actions download-action-group">
           <button
             type="button"
             className="primary-btn"
@@ -355,9 +355,9 @@ export default function App() {
             <FileText size={18} />
             Download PDF
           </button>
-          {/* <div className="pdf-render-container">
-            <PDFReport form={form} results={results} />
-          </div> */}
+          <small className="download-consent">
+            By downloading, you agree that GEM Drytech may contact you about your requirements.
+          </small>
         </div>
       </header>
 
@@ -396,6 +396,21 @@ export default function App() {
           <PDFReport form={form} results={results} />
         </div>
       </div>
+
+      <section className="bottom-download no-print">
+        <button
+          type="button"
+          className="primary-btn"
+          onClick={handlePrint}
+        >
+          <FileText size={18} />
+          Download PDF
+        </button>
+        <small className="download-consent">
+          By downloading, you agree that GEM Drytech may contact you about your requirements.
+        </small>
+      </section>
+
       <div className="pdf-render-container">
         <PDFReport form={form} results={results} />
       </div>

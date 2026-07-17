@@ -120,6 +120,11 @@ function valueFromRow(row, form, results) {
   return formatNumber(value);
 }
 
+function unitFromRow(row, currency) {
+  const unit = row[2];
+  return unit.includes("₹") ? unit.replaceAll("₹", currency) : unit;
+}
+
 export default function ROIResults({ form, results, pdfMode = false }) {
   const resultSections = getResultSections(form);
 
@@ -182,7 +187,7 @@ export default function ROIResults({ form, results, pdfMode = false }) {
                   <tr key={`${section.title}-${row[1]}-${row[0]}`}>
                     <td>{row[0]}</td>
                     <td>{valueFromRow(row, form, results)}</td>
-                    <td>{row[2]}</td>
+                    <td>{unitFromRow(row, form.currency)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -190,6 +195,12 @@ export default function ROIResults({ form, results, pdfMode = false }) {
           </div>
         </div>
       ))}
+
+      {form.driedSludgeUse === "Burn" && (
+        <p className="calculation-assumption result-assumption">
+          Assumption: Coal/wood gross calorific value (GCV) is 4,000 kcal/kg.
+        </p>
+      )}
     </section>
   );
 }

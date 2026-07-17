@@ -4,7 +4,7 @@ import {
   sludgeUseOptions,
   feedMaterialType,
 } from "../utils/roiCalculations";
-import { currencyCodes, getCurrencyName, getCurrencySymbol } from "../utils/currencies";
+import { currencyCodes, getCurrencyName } from "../utils/currencies";
 
 
 const countryCodeOptions = [
@@ -82,7 +82,7 @@ const inputSections = [
       { name: "fuelCost", label: "Fuel Cost", priceUnit: "/kg or /SCM" },
       { name: "electricConsumption", label: "Electric Consumption", unit: "kWh" },
       { name: "electricCost", label: "Electric Cost", priceUnit: "/kWh" },
-      { name: "rawMaterialCost", label: "Raw Material Cost", priceUnit: "/kWh" },
+      { name: "rawMaterialCost", label: "Raw Material Cost", priceUnit: "/kg" },
     ],
   },
 ];
@@ -226,7 +226,7 @@ export default function ROIForm({ form, onChange, onReset, errors }) {
                 <div className="input-with-unit">
                   {renderField(field)}
                   {field.unit && <small>{field.unit}</small>}
-                  {field.priceUnit && <small>{getCurrencySymbol(form.currency)}{field.priceUnit}</small>}
+                  {field.priceUnit && <small>{form.currency}{field.priceUnit}</small>}
                 </div>
                 {errors[field.name] && (
                   <span className="error-message">
@@ -240,11 +240,10 @@ export default function ROIForm({ form, onChange, onReset, errors }) {
               <label className="field phone-field">
                 <span>Phone Number</span>
                 <div
-                  className={`phone-input-group ${
-                    errors.clientCountryCode || errors.phno
+                  className={`phone-input-group ${errors.clientCountryCode || errors.phno
                       ? "phone-input-error"
                       : ""
-                  }`}
+                    }`}
                 >
                   <select
                     name="clientCountryCode"
@@ -316,7 +315,7 @@ export default function ROIForm({ form, onChange, onReset, errors }) {
                     step="any"
                     required={form.hasDisposalCost === "Yes"}
                   />
-                  <small>{getCurrencySymbol(form.currency)}/kg</small>
+                  <small>{form.currency}/kg</small>
                 </div>
               </label>
             )}
@@ -365,6 +364,11 @@ export default function ROIForm({ form, onChange, onReset, errors }) {
                   <small>kcal/kg</small>
                 </div>
               </label>
+              {(
+                <p className="calculation-assumption">
+                  Fuel-recovery calculations assume coal/wood GCV of 4,000 kcal/kg.
+                </p>
+              )}
 
               <label className="field">
                 <span>Current Fuel Cost - Wood / Coal</span>
@@ -378,7 +382,7 @@ export default function ROIForm({ form, onChange, onReset, errors }) {
                     step="any"
                     required={form.driedSludgeUse === "Burn"}
                   />
-                  <small>{getCurrencySymbol(form.currency)}/kg</small>
+                  <small>{form.currency}/kg</small>
                 </div>
               </label>
             </>
@@ -398,7 +402,7 @@ export default function ROIForm({ form, onChange, onReset, errors }) {
                         step="any"
                         required={form.driedSludgeUse === "Dry Disposal"}
                       />
-                      <small>{getCurrencySymbol(form.currency)}/kg</small>
+                      <small>{form.currency}/kg</small>
                     </div>
                   </label>
                 </>
@@ -417,7 +421,7 @@ export default function ROIForm({ form, onChange, onReset, errors }) {
                         step="any"
                         required={form.driedSludgeUse === "Product"}
                       />
-                      <small>{getCurrencySymbol(form.currency)}/kg</small>
+                      <small>{form.currency}/kg</small>
                     </div>
                   </label>
                 </>)
