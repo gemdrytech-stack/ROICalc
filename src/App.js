@@ -336,7 +336,7 @@ export default function App() {
             </div>
             <div className="header-website address">
               <div>Address:</div>
-              <p className="header-website-p">Park Street area, Kolkata, West Bengal 700071</p>
+              <p className="header-website-p">10C, Middleton Row, 3rd Floor, Kolkata - 700071, IN</p>
             </div>
           </div>
         </div>
