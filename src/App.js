@@ -175,8 +175,12 @@ export default function App() {
         "Operating days must be between 1 and 365.";
     }
 
+    if (!form.fuelCategory) {
+      newErrors.fuelCategory = "Please select a fuel type.";
+    }
+
     if (!form.fuelType) {
-      newErrors.fuelType = "Please select a fuel type.";
+      newErrors.fuelType = "Please select a fuel or heat source.";
     }
 
     if (!form.fuelConsumption || Number(form.fuelConsumption) <= 0) {
@@ -201,9 +205,13 @@ export default function App() {
         "Electricity cost must be greater than zero.";
     }
 
-    if (!form.rawMaterialCost || Number(form.rawMaterialCost) < 0) {
+    if (
+      form.materialType === "Product" &&
+      (form.rawMaterialCost === "" ||
+        Number(form.rawMaterialCost) < 0)
+    ) {
       newErrors.rawMaterialCost =
-        "Raw Material cost must be greater than zero.";
+        "Raw Material cost cannot be negative.";
     }
 
     if (
@@ -307,7 +315,7 @@ export default function App() {
     <main className="app-shell">
       <header className="hero no-print">
         <div className="hero-brand">
-          <img src={logo} alt="GEM Drytech Systems LLP" className="brand-logo"/>
+          <img src={logo} alt="GEM Drytech Systems LLP" className="brand-logo" />
           <div>
             {/* <p className="eyebrow">GEM Drytech Systems LLP</p> */}
             <h1>{calculatorType} Dryer ROI Calculator</h1>
@@ -366,7 +374,7 @@ export default function App() {
         <span>Dried & Tested — Proven, not Assumed.</span>
       </section>
 
-      <ROISummaryCards results={results} currency={form.currency} />
+      <ROISummaryCards results={results} currency={form.currency} materialFeedUnit={form.materialFeedUnit} />
 
       <div className="main-grid">
         <ROIForm

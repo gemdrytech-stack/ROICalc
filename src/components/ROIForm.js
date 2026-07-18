@@ -1,10 +1,13 @@
 import {
-  fuelTypeOptions,
-  getDefaultFuelCost,
+  fuelCategoryOptions,
+  getFuelOptions,
+  getFuelUnits,
+  getFuelCostUnit,
+  materialFeedUnits,
   sludgeUseOptions,
   feedMaterialType,
 } from "../utils/roiCalculations";
-import { currencyCodes, getCurrencyName } from "../utils/currencies";
+import { currencyCodes, getCurrencyName, getCurrencySymbol } from "../utils/currencies";
 
 
 const countryCodeOptions = [
@@ -62,7 +65,7 @@ const inputSections = [
   {
     title: "Material Balance",
     fields: [
-      { name: "materialFeed", label: "Material Feed", unit: "kg/hr" },
+      { name: "materialFeed", label: "Material Feed", unitSelect: "materialFeedUnit", unitOptions: materialFeedUnits },
       { name: "inputMoisture", label: "Input Moisture", unit: "%" },
       { name: "outputMoisture", label: "Output Moisture", unit: "%" },
       { name: "operatingHoursPerDay", label: "Operating Hours / Day", unit: "hrs" },
@@ -73,17 +76,22 @@ const inputSections = [
     title: "Utility / Operational Cost",
     fields: [
       {
-        name: "fuelType",
+        name: "fuelCategory",
         label: "Fuel Type",
         type: "select",
-        options: fuelTypeOptions,
+        options: fuelCategoryOptions,
       },
-      { name: "fuelConsumption", label: "Fuel Consumption", unit: "kg/hr or SCM/hr" },
-      { name: "fuelCost", label: "Fuel Cost", priceUnit: "/kg or /SCM" },
+      {
+        name: "fuelType",
+        label: "Fuel / Heat Source",
+        type: "dynamicFuelSelect",
+      },
+      { name: "fuelConsumption", label: "Fuel Consumption", unitSelect: "fuelConsumptionUnit", dynamicFuelUnits: true },
+      { name: "fuelCost", label: "Fuel Cost", dynamicFuelPriceUnit: true },
       { name: "electricConsumption", label: "Electric Consumption", unit: "kWh" },
       { name: "electricCost", label: "Electric Cost", priceUnit: "/kWh" },
       { name: "rawMaterialCost", label: "Raw Material Cost", priceUnit: "/kg" },
-    ],
+],
   },
 ];
 
@@ -118,9 +126,13 @@ export default function ROIForm({ form, onChange, onReset, errors }) {
       return;
     }
 
-    if (name === "fuelType") {
-      onChange("fuelType", value);
-      onChange("fuelCost", getDefaultFuelCost(value));
+    if (name === "fuelCategory") {
+      const fuelOptions = getFuelOptions(value);
+      const unitOptions = getFuelUnits(value);
+      onChange("fuelCategory", value);
+      onChange("fuelType", fuelOptions[0] || "");
+      onChange("fuelConsumptionUnit", unitOptions[0] || "kg/h");
+      onChange("fuelCost", 0);
       return;
     }
 
@@ -140,6 +152,23 @@ export default function ROIForm({ form, onChange, onReset, errors }) {
   }
 
   function renderField(field) {
+    if (field.type === "dynamicFuelSelect") {
+      const options = getFuelOptions(form.fuelCategory);
+      return (
+        <select
+          name={field.name}
+          value={form[field.name]}
+          onChange={handleChange}
+          className={errors[field.name] ? "input-error" : ""}
+          required
+        >
+          {options.map((option) => (
+            <option key={option} value={option}>{option}</option>
+          ))}
+        </select>
+      );
+    }
+
     if (field.type === "select") {
       return (
         <>
@@ -213,36 +242,77 @@ export default function ROIForm({ form, onChange, onReset, errors }) {
                   <select name="currency" value={form.currency} onChange={handleChange} required>
                     {currencyCodes.map((code) => (
                       <option key={code} value={code}>
-                        {code} — {getCurrencyName(code)}
+                        {getCurrencySymbol(code)} {code} — {getCurrencyName(code)}
                       </option>
                     ))}
                   </select>
                 </div>
               </label>
             )}
-            {section.fields.map((field) => (
-              <label key={field.name} className="field">
-                <span>{field.label}</span>
-                <div className="input-with-unit">
-                  {renderField(field)}
-                  {field.unit && <small>{field.unit}</small>}
-                  {field.priceUnit && <small>{form.currency}{field.priceUnit}</small>}
-                </div>
-                {errors[field.name] && (
-                  <span className="error-message">
-                    {errors[field.name]}
-                  </span>
-                )}
-              </label>
-            ))}
+            {section.fields
+              .filter(
+                (field) =>
+                  field.name !== "rawMaterialCost" ||
+                  form.materialType === "Product"
+              )
+              .map((field) => (
+                <label key={field.name} className="field">
+                  <span>{field.label}</span>
+
+                  <div className="input-with-unit">
+                    {renderField(field)}
+
+                    {field.unit && <small>{field.unit}</small>}
+
+                    {field.unitSelect && (
+                      <select
+                        className="attached-unit-select"
+                        name={field.unitSelect}
+                        value={form[field.unitSelect]}
+                        onChange={handleChange}
+                        aria-label={`${field.label} unit`}
+                      >
+                        {(field.dynamicFuelUnits
+                          ? getFuelUnits(form.fuelCategory)
+                          : field.unitOptions
+                        ).map((unit) => (
+                          <option key={unit} value={unit}>
+                            {unit}
+                          </option>
+                        ))}
+                      </select>
+                    )}
+
+                    {field.priceUnit && (
+                      <small>
+                        {getCurrencySymbol(form.currency)}
+                        {field.priceUnit}
+                      </small>
+                    )}
+
+                    {field.dynamicFuelPriceUnit && (
+                      <small>
+                        {getCurrencySymbol(form.currency)}/
+                        {getFuelCostUnit(form.fuelConsumptionUnit)}
+                      </small>
+                    )}
+                  </div>
+
+                  {errors[field.name] && (
+                    <span className="error-message">
+                      {errors[field.name]}
+                    </span>
+                  )}
+                </label>
+              ))}
 
             {section.title === "Client Details" && (
               <label className="field phone-field">
                 <span>Phone Number</span>
                 <div
                   className={`phone-input-group ${errors.clientCountryCode || errors.phno
-                      ? "phone-input-error"
-                      : ""
+                    ? "phone-input-error"
+                    : ""
                     }`}
                 >
                   <select
@@ -315,7 +385,7 @@ export default function ROIForm({ form, onChange, onReset, errors }) {
                     step="any"
                     required={form.hasDisposalCost === "Yes"}
                   />
-                  <small>{form.currency}/kg</small>
+                  <small>{getCurrencySymbol(form.currency)}/kg</small>
                 </div>
               </label>
             )}
@@ -382,7 +452,7 @@ export default function ROIForm({ form, onChange, onReset, errors }) {
                     step="any"
                     required={form.driedSludgeUse === "Burn"}
                   />
-                  <small>{form.currency}/kg</small>
+                  <small>{getCurrencySymbol(form.currency)}/kg</small>
                 </div>
               </label>
             </>
@@ -402,7 +472,7 @@ export default function ROIForm({ form, onChange, onReset, errors }) {
                         step="any"
                         required={form.driedSludgeUse === "Dry Disposal"}
                       />
-                      <small>{form.currency}/kg</small>
+                      <small>{getCurrencySymbol(form.currency)}/kg</small>
                     </div>
                   </label>
                 </>
@@ -421,7 +491,7 @@ export default function ROIForm({ form, onChange, onReset, errors }) {
                         step="any"
                         required={form.driedSludgeUse === "Product"}
                       />
-                      <small>{form.currency}/kg</small>
+                      <small>{getCurrencySymbol(form.currency)}/kg</small>
                     </div>
                   </label>
                 </>)

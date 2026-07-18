@@ -318,6 +318,16 @@ select {
   white-space: nowrap;
 }
 
+.input-with-unit .attached-unit-select {
+  width: auto;
+  min-width: 88px;
+  padding: 12px 28px 12px 10px;
+  border-left: 1px solid var(--line);
+  background: #fffaf4;
+  color: var(--brand);
+  font-weight: 800;
+}
+
 .result-panel {
   padding: 22px;
 }

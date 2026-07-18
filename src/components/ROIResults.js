@@ -1,29 +1,44 @@
-import { formatCurrency, formatNumber } from "../utils/roiCalculations";
+import { formatCurrency, formatNumber, getFuelCostUnit } from "../utils/roiCalculations";
 
 function getResultSections(form) {
   const sections = [
     {
       title: "Material Balance",
       rows: [
-        ["Material Feed", "materialFeed", "kg/hr", "input"],
+        ["Material Feed", "materialFeed", form.materialFeedUnit, "input"],
         ["Input Moisture", "inputMoisture", "%", "input"],
-        ["Material Discharge", "materialDischarge", "kg/hr"],
+        ["Material Discharge", "materialDischarge", form.materialFeedUnit],
         ["Output Moisture", "outputMoisture", "%", "input"],
-        ["Water Evaporation", "waterEvaporation", "kg/hr"],
+        ["Water Evaporation", "waterEvaporation", form.materialFeedUnit],
       ],
     },
     {
       title: "Utility / Operational Cost",
       rows: [
-        ["Fuel Type", "fuelType", "-", "inputText"],
-        ["Fuel Consumption", "fuelConsumption", "kg/hr or SCM/hr", "input"],
-        ["Fuel Cost", "fuelCost", "₹/kg or ₹/SCM", "inputCurrency"],
+        ["Fuel Type", "fuelCategory", "-", "inputText"],
+        ["Fuel / Heat Source", "fuelType", "-", "inputText"],
+        ["Fuel Consumption", "fuelConsumption", form.fuelConsumptionUnit, "input"],
+        ["Fuel Cost", "fuelCost", `₹/${getFuelCostUnit(form.fuelConsumptionUnit)}`, "inputCurrency"],
         ["Total Fuel Cost / Hour", "totalFuelCostPerHour", "₹/hr", "currency"],
-        ["Electric Consumption", "electricConsumption", "kWh", "input"],
+        ["Electric Consumption", "electricConsumption", "kWh/h", "input"],
         ["Electric Cost / Unit", "electricCost", "₹/kWh", "inputCurrency"],
         ["Electric Cost / Hour", "electricCostPerHour", "₹/hr", "currency"],
-        ["Raw Material Cost / Unit", "rawMaterialCost", "₹/kwh", "inputCurrency"],
-        ["Raw Material Cost / Hour", "rawMaterialCostPerHour", "₹/hr", "currency"],
+        ...(form.materialType === "Product"
+          ? [
+            [
+              "Raw Material Cost / Unit",
+              "rawMaterialCost",
+              `₹/${form.materialFeedUnit.replace("/h", "")}`,
+              "inputCurrency",
+            ],
+            [
+              "Raw Material Cost / Hour",
+              "rawMaterialCostPerHour",
+              "₹/hr",
+              "currency",
+            ],
+          ]
+          : []),
         ["Total Utility Cost / Hour", "totalUtilityCostPerHour", "₹/hr", "currency"],
         ["Utility Cost / Day", "utilityCostPerDay", "₹/day", "currency"],
         ["Utility Cost / Year", "utilityCostPerYear", "₹/year", "currency"],
@@ -32,8 +47,8 @@ function getResultSections(form) {
     {
       title: `Drying Cost ${form.materialType === "Sludge" ? 'and Disposal Savings' : ""}`,
       rows: [
-        ["Drying Cost - Wet Basis", "dryingCostWetBasis", "₹/kg", "currency2"],
-        ["Drying Cost - Dry Basis", "dryingCostDryBasis", "₹/kg", "currency2"],
+        ["Drying Cost - Wet Basis", "dryingCostWetBasis", `₹/${form.materialFeedUnit.replace("/h", "")}`, "currency2"],
+        ["Drying Cost - Dry Basis", "dryingCostDryBasis", `₹/${form.materialFeedUnit.replace("/h", "")}`, "currency2"],
         ...(form.materialType === "Sludge" ? [["Disposal Cost Applicable", "hasDisposalCost", "-", "inputText"]] : []),
         ...(form.hasDisposalCost === "Yes"
           ? [
@@ -47,7 +62,7 @@ function getResultSections(form) {
   ];
 
   const recoveryRows = [
-    [`Dried ${form.materialType} / Hour`, "recoveryOfDriedSludgePerHour", "kg/hr"],
+    [`Dried ${form.materialType} / Hour`, "recoveryOfDriedSludgePerHour", form.materialFeedUnit],
     [`Dried ${form.materialType} Use`, "driedSludgeUse", "-", "inputText"],
   ];
 

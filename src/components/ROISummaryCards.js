@@ -1,16 +1,16 @@
 import { formatCurrency, formatNumber } from "../utils/roiCalculations";
 
-const cards = [
+const getCards = (materialFeedUnit) => [
   {
     label: "Material Discharge",
     key: "materialDischarge",
-    unit: "kg/hr",
+    unit: materialFeedUnit,
     type: "number",
   },
   {
     label: "Water Evaporation",
     key: "waterEvaporation",
-    unit: "kg/hr",
+    unit: materialFeedUnit,
     type: "number",
   },
   {
@@ -31,7 +31,8 @@ const cards = [
   },
 ];
 
-export default function ROISummaryCards({ results, currency = "INR" }) {
+export default function ROISummaryCards({ results, currency = "INR", materialFeedUnit = "kg/h" }) {
+  const cards = getCards(materialFeedUnit);
   return (
     <section className="summary-grid">
       {cards.map((card) => {
