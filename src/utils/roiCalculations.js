@@ -112,7 +112,7 @@ export function calculateROI(input) {
   const waterEvaporation = materialFeed - materialDischarge;
   const totalFuelCostPerHour = fuelConsumption * fuelCost;
   const electricCostPerHour = electricConsumption * electricCost;
-  const rawMaterialCostPerHour = materialDischarge * rawMaterialCost;
+  const rawMaterialCostPerHour = materialFeed * rawMaterialCost;
   const totalUtilityCostPerHour = electricCostPerHour + totalFuelCostPerHour + rawMaterialCostPerHour;
   const utilityCostPerDay = totalUtilityCostPerHour * operatingHoursPerDay;
   const utilityCostPerYear = utilityCostPerDay * operatingDaysPerYear;
