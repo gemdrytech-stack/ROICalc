@@ -188,7 +188,8 @@ export default function App() {
         "Fuel consumption must be greater than zero.";
     }
 
-    if (!form.fuelCost || Number(form.fuelCost) <= 0) {
+    if ((!form.fuelCost || Number(form.fuelCost) <= 0) && form.fuelCategory !== "Waste-Heat Sources") {
+      console.log("============", form)
       newErrors.fuelCost = "Fuel cost must be greater than zero.";
     }
 
